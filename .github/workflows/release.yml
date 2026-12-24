@@ -9,6 +9,8 @@ jobs:
   publish:
     name: Publish to Galaxy
     runs-on: ubuntu-latest
+    env:
+      TAG_NAME: ${{ github.ref_name }}
     steps:
       - name: Check out code
         uses: actions/checkout@v3
@@ -29,8 +31,8 @@ jobs:
       - name: Check galaxy.yml version match the tag
         run: |
           VERSION=$(grep 'version:' galaxy.yml | awk '{print $2}')
-          if [[ "$VERSION" != "${{ github.ref_name }}" ]]; then
-            echo "galaxy.yml version does not match the tag: $VERSION != ${{ github.ref_name }}"
+          if [[ "$VERSION" != "$TAG_NAME" ]]; then
+            echo "galaxy.yml version does not match the tag: $VERSION != $TAG_NAME"
             exit 1
           fi
 
@@ -41,7 +43,9 @@ jobs:
         run: ansible-galaxy collection build
 
       - name: Build and publish collection to Galaxy
-        run: ansible-galaxy collection publish --api-key ${{ secrets.GALAXY_API_KEY }} scaleway-scaleway-${{ github.ref_name }}.tar.gz
+        env:
+          GALAXY_API_KEY: ${{ secrets.GALAXY_API_KEY }}
+        run: ansible-galaxy collection publish --api-key "$GALAXY_API_KEY" "scaleway-scaleway-${TAG_NAME}.tar.gz"
 
       - name: Create a release with the collection artifact
         uses: softprops/action-gh-release@v1
