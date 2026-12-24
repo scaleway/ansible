@@ -52,6 +52,8 @@ def list_bare_metals_fixture():
     return [
         Server(
             protected=False,
+            scheduled_deletion=False,
+            srn="srn:baremetal:fr-par:project-12345678-1234-1234-1234-123456789012:server/bmc-12345678-1234-1234-1234-123456789012",
             id="bmc-12345678-1234-1234-1234-123456789012",
             organization_id="org-12345678-1234-1234-1234-123456789012",
             project_id="project-12345678-1234-1234-1234-123456789012",
@@ -91,6 +93,8 @@ def list_bare_metals_fixture():
         ),
         Server(
             protected=False,
+            scheduled_deletion=False,
+            srn="srn:baremetal:fr-par:project-12345678-1234-1234-1234-123456789012:server/bmc-12345678-1234-1234-1234-123456789012",
             id="bmc-12345678-1234-1234-1234-123456789012",
             organization_id="org-12345678-1234-1234-1234-123456789012",
             project_id="project-12345678-1234-1234-1234-123456789012",
