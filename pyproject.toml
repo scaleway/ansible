@@ -7,7 +7,7 @@ requires-python = ">=3.8"
 package-mode = false
 
 [tool.poetry.group.dev.dependencies]
-ty = "^0.0.99"
+ty = "^1.0.0"
 pyrefly = "^1.0.0"
 ruff = "^0.17.0"
 
