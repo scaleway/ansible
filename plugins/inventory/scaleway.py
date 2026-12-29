@@ -101,7 +101,7 @@ variables:
 
 import os
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from ansible.errors import AnsibleError
 from ansible.inventory.data import Host
@@ -243,7 +243,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
                 self.inventory.add_group(group=group)
                 self.inventory.add_child(group=group, child=hostname)
 
-            host_vars = {}
+            host_vars: Dict[str, Optional[str]] = {}
             host_vars["id"] = host.id
             host_vars["hostname"] = host.hostname
             host_vars["state"] = host.state
