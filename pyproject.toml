@@ -34,10 +34,11 @@ ignore = [
 [tool.ty.rules]
 import-not-found = "ignore"
 invalid-argument-type = "ignore"
-invalid-return-type = "ignore"
+invalid-explicit-return = "ignore"
+missing-attribute = "ignore"
+missing-module-member = "ignore"
 no-matching-overload = "ignore"
 possibly-missing-attribute = "ignore"
-unresolved-attribute = "ignore"
 
 [tool.pyrefly.errors]
 missing-import = false
