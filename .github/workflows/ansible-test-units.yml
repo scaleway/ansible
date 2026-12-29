@@ -31,12 +31,12 @@ jobs:
           mkdir -p ${{ env.ansible-collections-path }}
 
       - name: Checkout the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: ${{ env.ansible-collections-path }}
 
       - name: Setup Python and install ansible
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: 3.11
 
