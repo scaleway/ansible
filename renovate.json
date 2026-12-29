@@ -1,6 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ]
+  "extends": ["config:recommended", "schedule:earlyMondays"],
+ 	"reviewers": ["team:devtools-doctor"],
+ 	"minimumReleaseAge": "5 days",
+ 	"github-actions": {
+		"managerFilePatterns": [
+			"(^|/)\\.github/workflows/[^/]+\\.ya?ml$",
+			"(^|/)\\.github/actions/.+/action\\.ya?ml$"
+		]
+	},
+	"poetry": {
+		"managerFilePatterns": [
+			"/(^|/)pyproject\\.toml$/"
+		]
+	},
 }
