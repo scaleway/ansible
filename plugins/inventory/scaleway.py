@@ -421,7 +421,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
             )
             results.append(host)
 
-            return results
+        return results
 
     def _get_host_attribute(self, host: _Host, host_attributes: List[str]) -> str:
         host_as_dict = host.__dict__

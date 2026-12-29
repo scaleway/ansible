@@ -127,7 +127,7 @@ def create_check_mode(
 ) -> None:
     api = SecretV1Beta1API(client)
 
-    parameters["data"] = base64.b64encode(parameters.get("data").encode()).decode()
+    parameters["data"] = base64.b64encode(parameters["data"].encode()).decode()
     parameters["revision"] = "latest"
 
     try:
@@ -153,7 +153,7 @@ def create(client: "Client", module: AnsibleModule, parameters: dict) -> None:
         secret = get_secret(api, name=parameters.pop("secret_name"))
         parameters["secret_id"] = secret.id
 
-    parameters["data"] = base64.b64encode(parameters.get("data").encode()).decode()
+    parameters["data"] = base64.b64encode(parameters["data"].encode()).decode()
 
     if parameters.pop("force_new_version", False):
         return create_secret_version(api, module, parameters)
